@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Namek News</title>
+  <meta name="description" content="Namek News - Dragon Ball análises profundas, teorias e notícias do universo Z/GT/Super/Daima">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cinza-escuro: #3a4750;
+      --cinza-medio: #5a6872;
+      --cinza-claro: #7a8791;
+      --laranja: #d46c1f;
+      --laranja-suave: #e88c4a;
+      --azul: #2a6b9c;
+      --azul-suave: #4a8bbc;
+      --branco: #ffffff;
+      --texto: #e8e8e8;
+      --cinza-texto: #a8a8a8;
+    }
+    
+    * { margin:0; padding:0; box-sizing:border-box; }
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      line-height: 1.6; 
+      color: var(--texto); 
+      background: 
+        linear-gradient(135deg, rgba(58, 71, 80, 0.9) 0%, rgba(90, 104, 114, 0.9) 100%),
+        url('https://th.bing.com/th/id/OIP._rWJi50kLYmV-6JlIJL2ywHaE3?w=264&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3') center/cover fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Efeitos de mangá */
+    .manga-speed-lines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.1;
+      background-image: 
+        linear-gradient(45deg, var(--laranja) 25%, transparent 25%, transparent 75%, var(--laranja) 75%, var(--laranja)),
+        linear-gradient(45deg, var(--laranja) 25%, transparent 25%, transparent 75%, var(--laranja) 75%, var(--laranja));
+      background-size: 60px 60px;
+      background-position: 0 0, 30px 30px;
+    }
+    
+    .manga-panel-effect {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255,255,255,0.03) 49px, rgba(255,255,255,0.03) 50px);
+      z-index: -1;
+    }
+    
+    /* Header */
+    header { 
+      background: rgba(58, 71, 80, 0.95); 
+      color: white; 
+      position: sticky; 
+      top:0; 
+      z-index:100; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border-bottom: 2px solid var(--laranja);
+      backdrop-filter: blur(10px);
+    }
+    
+    .header-inner { 
+      display:flex; 
+      justify-content:space-between; 
+      align-items:center; 
+      padding: 1.2rem 20px; 
+      max-width: 1400px; 
+      margin: 0 auto; 
+    }
+    
+    .logo-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    
+    .logo { 
+      font-size: 2.6rem; 
+      font-weight: 900; 
+      color: white; 
+      text-decoration:none; 
+      text-shadow: 2px 2px 0 #000, 4px 4px 0 rgba(212, 108, 31, 0.5);
+      letter-spacing: 1px;
+      position: relative;
+      animation: logoGlow 3s infinite alternate;
+    }
+    
+    @keyframes logoGlow {
+      0% { text-shadow: 2px 2px 0 #000, 4px 4px 0 rgba(212, 108, 31, 0.5); }
+      100% { text-shadow: 2px 2px 0 #000, 4px 4px 10px rgba(212, 108, 31, 0.8); }
+    }
+    
+    .logo-subtitle {
+      font-size: 1.2rem;
+      color: var(--laranja-suave);
+      font-weight: 700;
+      margin-top: 5px;
+      text-align: center;
+      text-shadow: 1px 1px 0 #000;
+      letter-spacing: 2px;
+      animation: subtitlePulse 2s infinite;
+    }
+    
+    @keyframes subtitlePulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+    
+    nav ul { 
+      display:flex; 
+      gap: 2.5rem; 
+      list-style:none; 
+    }
+    
+    nav a { 
+      text-decoration:none; 
+      color: white; 
+      font-weight:700; 
+      font-size:1.1rem; 
+      padding: 0.6rem 1.2rem; 
+      border-radius: 12px; 
+      transition:0.3s; 
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    nav a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    nav a:hover { 
+      background: var(--laranja); 
+      transform: scale(1.05); 
+    }
+    
+    nav a:hover::before {
+      left: 100%;
+    }
+
+    /* Hero */
+    .hero { 
+      background: rgba(58, 71, 80, 0.8); 
+      color: white; 
+      padding: 10rem 0 8rem; 
+      text-align:center; 
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+      border-bottom: 3px dashed var(--laranja);
+    }
+    
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .hero h1 { 
+      font-size: 5rem; 
+      font-weight: 900; 
+      margin-bottom:1.5rem; 
+      color: var(--laranja-suave);
+      text-shadow: 3px 3px 0 #000, 6px 6px 0 rgba(212, 108, 31, 0.5);
+      position: relative;
+      display: inline-block;
+    }
+    
+    .hero h1::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 10%;
+      width: 80%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--laranja), transparent);
+    }
+    
+    .hero p { 
+      font-size: 1.55rem; 
+      max-width:1000px; 
+      margin:0 auto; 
+      font-weight:500; 
+      line-height:1.7; 
+    }
+    
+    .manga-effect {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(212, 108, 31, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(42, 107, 156, 0.1) 0%, transparent 50%);
+      z-index: 0;
+    }
+    
+    .dragon-ball {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, var(--laranja-suave), var(--laranja));
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--laranja);
+      animation: float 6s ease-in-out infinite;
+      z-index: 1;
+    }
+    
+    .dragon-ball::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60%;
+      height: 60%;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+    
+    .dragon-ball::after {
+      content: "★";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 1.5rem;
+    }
+    
+    .db-1 {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    
+    .db-2 {
+      top: 60%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+    
+    .db-3 {
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 4s;
+    }
+
+    /* Posts */
+    .posts-container {
+      padding: 4rem 20px; /* Diminuído o padding */
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    
+    .post-card {
+      background: rgba(58, 71, 80, 0.85);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.8); /* Sombra preta adicionada */
+      transition: all 0.4s ease;
+      border: 2px solid var(--cinza-medio);
+      position: relative;
+      margin-bottom: 2.5rem; /* Diminuído o espaçamento */
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(5px);
+      transform: scale(0.95); /* Diminuído o tamanho dos posts */
+    }
+    
+    .post-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--laranja), var(--azul), var(--laranja));
+      z-index: 2;
+    }
+    
+    .post-card:hover {
+      transform: translateY(-8px) scale(0.97); /* Ajustado para manter a escala */
+      border-color: var(--laranja);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,0,0,0.8); /* Sombra preta mantida */
+    }
+    
+    .post-image {
+      width: 100%;
+      height: 250px; /* Diminuída a altura */
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      border-bottom: 2px solid var(--cinza-medio);
+      transition: transform 0.5s ease;
+    }
+    
+    .post-card:hover .post-image {
+      transform: scale(1.05);
+    }
+    
+    .post-content { 
+      padding: 1.8rem; /* Diminuído o padding */
+      color: white; 
+      position: relative;
+      z-index: 1;
+    }
+    
+    .post-meta { 
+      font-size: 0.9rem; /* Diminuído o tamanho da fonte */
+      color: var(--laranja-suave); 
+      font-weight: 600; 
+      margin-bottom: 0.8rem; 
+      display: inline-block;
+      padding: 5px 15px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      border-left: 3px solid var(--laranja);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 5px rgba(212, 108, 31, 0.5); }
+      50% { box-shadow: 0 0 15px rgba(212, 108, 31, 0.8); }
+    }
+    
+    .post-title { 
+      font-size: 1.6rem; /* Diminuído o tamanho da fonte */
+      margin: 0.8rem 0 1.2rem; 
+      line-height: 1.3; 
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .post-title::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--laranja);
+    }
+    
+    .post-title a { 
+      text-decoration: none; 
+      color: white; 
+      transition: 0.3s; 
+    }
+    
+    .post-title a:hover { 
+      color: var(--laranja-suave); 
+    }
+    
+    .post-excerpt { 
+      color: var(--texto); 
+      line-height: 1.7; 
+      font-size: 1rem; /* Diminuído o tamanho da fonte */
+      position: relative;
+    }
+    
+    .speech-bubble {
+      position: absolute;
+      width: 120px;
+      height: 80px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #333;
+      text-align: center;
+      padding: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border: 2px solid #333;
+    }
+    
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: rgba(255,255,255,0.9) transparent transparent;
+    }
+    
+    .post-card:hover .speech-bubble {
+      opacity: 1;
+    }
+    
+    .bubble-1 {
+      top: 20px;
+      right: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .bubble-2 {
+      bottom: 80px;
+      left: 20px;
+      animation: float 3s ease-in-out infinite 0.5s;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .action-lines {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background-image: 
+        linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.1) 50%, transparent 55%),
+        linear-gradient(-45deg, transparent 45%, rgba(255,255,255,0.1) 50%, transparent 55%);
+      background-size: 30px 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    
+    .post-card:hover .action-lines {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer { 
+      background: rgba(58, 71, 80, 0.95); 
+      color: white; 
+      padding: 5rem 0 2rem; 
+      margin-top: 4rem; /* Diminuída a margem superior */
+      border-top: 2px solid var(--laranja);
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+    
+    .footer-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); 
+      gap: 3rem; 
+      max-width: 1400px; 
+      margin: 0 auto 3rem; 
+      padding: 0 20px; 
+    }
+    
+    .footer-col h3 { 
+      color: var(--laranja-suave); 
+      margin-bottom: 1rem; 
+      font-size: 1.5rem; 
+      position: relative;
+      display: inline-block;
+    }
+    
+    .footer-col h3::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--laranja);
+    }
+    
+    .footer-col a { 
+      color: var(--texto); 
+      text-decoration: none; 
+      display: block; 
+      margin: 0.8rem 0; 
+      transition: 0.3s; 
+      position: relative;
+      padding-left: 15px;
+    }
+    
+    .footer-col a::before {
+      content: "▶";
+      position: absolute;
+      left: 0;
+      color: var(--laranja);
+      font-size: 0.8rem;
+    }
+    
+    .footer-col a:hover { 
+      color: var(--laranja-suave); 
+      transform: translateX(10px); 
+    }
+    
+    .copyright { 
+      text-align: center; 
+      padding-top: 2rem; 
+      border-top: 1px solid rgba(255,255,255,0.2); 
+      color: var(--cinza-texto); 
+      font-size: 1rem; 
+    }
+    
+    .manga-border {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      background: 
+        linear-gradient(90deg, var(--laranja) 0%, transparent 5%, transparent 95%, var(--laranja) 100%),
+        linear-gradient(0deg, var(--laranja) 0%, transparent 5%, transparent 95%, var(--laranja) 100%);
+      z-index: -1;
+    }
+    
+    .kamehameha {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to top, transparent, var(--azul-suave), transparent);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      opacity: 0.3;
+      z-index: -1;
+    }
+    
+    /* Balão de fala do Goku */
+    .goku-speech {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 200px;
+      background: white;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      border: 3px solid #333;
+      z-index: 1000;
+      animation: bounce 2s infinite;
+    }
+    
+    .goku-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      right: 30px;
+      border-width: 15px 15px 0;
+      border-style: solid;
+      border-color: white transparent transparent;
+    }
+    
+    .goku-speech p {
+      margin: 0;
+      color: #333;
+      font-weight: bold;
+      text-align: center;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 3.2rem; }
+      .post-card { margin-bottom: 2rem; }
+      .speech-bubble { display: none; }
+      .dragon-ball { display: none; }
+      .goku-speech { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="manga-speed-lines"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-container">
+        <a href="/" class="logo">Namek News</a>
+        <div class="logo-subtitle">APRESENTA</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="manga-effect"></div>
+    <div class="dragon-ball db-1"></div>
+    <div class="dragon-ball db-2"></div>
+    <div class="dragon-ball db-3"></div>
+    <div class="container">
+      <h1>Namek News</h1>
+      <p>O portal definitivo sobre Dragon Ball no Brasil!</p>
+    </div>
+  </section>
+
+  <!-- Posts -->
+  <section class="posts-container">
+    <div class="manga-panel-effect"></div>
+    
+    <article class="post-card">
+      <div class="action-lines"></div>
+      <div class="speech-bubble bubble-1">Leia Mais!</div>
+      <img src="https://pbs.twimg.com/media/Dqsl8fDWkAM2aFo.jpg" alt="Imagem do Post 1" class="post-image">
+      <div class="post-content">
+        <div class="post-meta">Dragon Ball Z • 19 de novembro, 2025</div>
+        <h2 class="post-title"><a href="#">INTRODUÇÃO: O mundo Sombrio do Futuro Alternativo</a></h2>
+        <p class="post-excerpt">Em um mundo onde a esperança para muitos está perdida, há dois guerreiros que estão dispostos a guiar esse resquício de esperança. Este é o cenário do futuro alternativo de Dragon ball, uma outra linha do tempo onde o mundo de Dragon ball passou por um momento de desgraça. Diferente da linha do tempo que costumamos acompanhar, Goku não conseguiu sobreviver a doença cardíaca, anos antes dos Androides surgirem. Sem Goku, os Guerreiros Z foram um por um sendo eliminados pelos androides 17 e 18.
+Nesta linha do tempo paralela, apenas dois guerreiros sobrevivem para levar o legado dos Guerreiros Z para frente e resistir aos androides. Mirai Gohan, agora um jovem adulto marcado por cicatrizes tanto físicas quanto psicológicas, e o jovem Trunks, filho de Bulma e Vegeta. Eles são  os últimos guerreiros que podem salvar a humanidade, e lutam diariamente contra uma ameaça imbatível que dizimou quase toda a população do planeta.
+O clima é pesado, melancólico, as cidades estão em ruínas, o céu permanece cinzento e cada dia é uma luta pela sobrevivência. Este futuro serve como uma demonstração de como poderia ter sido, caso o Trunks desta linha do tempo em ruínas não tivesse voltado no tempo para dar o remédio para Goku. Bom vamos acompanhar nesta jornada através do capítulo mais trágico, porém mais comovente, da saga de Dragon ball.</p>
+      </div>
+    </article>
+    
+    <article class="post-card">
+      <div class="action-lines"></div>
+      <div class="speech-bubble bubble-2">Novo!</div>
+      <img src="https://i0.wp.com/metagalaxia.com.br/wp-content/uploads/2022/06/Android-17-e-Android-18.webp?resize=750%2C375&ssl=1" alt="Imagem do Post 5" class="post-image">
+      <div class="post-content">
+        <div class="post-meta">Dragon Ball Z • 19 de novembro, 2025</div>
+        <h2 class="post-title"><a href="#">COMO O FUTURO FICOU DEVASTADO</a></h2>
+        <p class="post-excerpt">Goku quando pequeno, encontrou uma organização criminosa chamada de "Red Ribbon", Goku combateu a organização um por um, derrotando todos os criminosas de lá. Após tudo isso Maki Gero presenciou todo este acontecimento e consequentemente a morte de seu filho, ele sabia que Goku tinha sido o responsável e buscou vingança contra Goku, elaborando planos durante anos. Maki Gero inventou os androides 17 e 18 com o objetivo de matarem Goku.
+ 
+Onde antes era uma cidade tranquila, com pássaros cantando, flores desabrochando, em dias como esse crianças brincariam em parques e famílias passariam um tempo, mas de repente dois androides chegam e acabam fazendo um imenso caos. Mesmo após a morte de Goku os androides não pararam com a destruição até que nada restasse.</p>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="action-lines"></div>
+      <div class="speech-bubble bubble-1">Ação!</div>
+      <img src="https://criticalhits.com.br/wp-content/uploads/2018/02/Androide-17-y-Android-18-Dragon-Ball.jpg" alt="Imagem do Post 2" class="post-image">
+      <div class="post-content">
+        <div class="post-meta">Dragon Ball Z • 19 de novembro, 2025</div>
+        <h2 class="post-title"><a href="#">OS ANDRÓIDES: A AMEAÇA IMPARÁVEL</a></h2>
+        <p class="post-excerpt">Os androides 17 e 18 do futuro alternativo representam um pesadelo terrível. Diferente de suas versões da linha do tempo que conhecemos, neste futuro alternativo eles não possuem traços de humanidade ou compaixão, são máquinas de matar perfeitas, movidas pelo prazer de causar a destruição. Seu vigor infinito os torna oponentes praticamente invencíveis.
+O problema principal não é apenas o seu grande poder, mas sua imprevisibilidade. Eles não seguem nenhum tipo de padrão, não possuem objetivos além de causarem o puro caos e destruição, e aniquilam os seres humanos pouco a pouco como um passatempo. Essa falta de lógica os torna muito perigosos, pois suas ações são totalmente imprevisíveis e não podem ser negociados.
+A estratégia de ataque dos Andróides é psicológica e física. Eles brincam com suas vítimas de forma sádica, prolongando o sofrimento e alimentando o desespero delas. Este jeito cruel quebrou moralmente muitos guerreiros antes mesmo do combate físico começar. Somente Mirai Gohan e Trunks conseguiram resistir a este jogo psicológico, pagando um preço alto por sua resiliência.</p>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="action-lines"></div>
+      <div class="speech-bubble bubble-2">Drama!</div>
+      <img src="https://br-prod.asyncgw.teams.microsoft.com/v1/objects/0-brse-d4-ac288960bf24ba4b897fa64f1ec4982b/views/imgpsh_fullsize" alt="Imagem do Post 3" class="post-image">
+      <div class="post-content">
+        <div class="post-meta">Dragon Ball Z • 19 de novembro, 2025</div>
+        <h2 class="post-title"><a href="#">MIRAI GOHAN: O ÚLTIMO HERÓI</a></h2>
+        <p class="post-excerpt">Um guerreiro do futuro, muitos o consideram a última esperança. Após a morte de seu pai por uma doença misteriosa do coração. Doutor Maki Gero criou dois androides com o intuito de matar Goku, mas após a morte de Goku ficaram sem próposito e decidiram espalhar o caos. Sem Goku, a vitória era praticamente impossível, os androídes começaram a matar todos os guerreiros Z, após ver a morte de todos os seus amigos, Gohan, despertou o super saiyajin, jurando matar os androídes.
+ 
+Com o nascimento de Trunks, Gohan decide o treinar para o ajudar na derrota dos androídes. Com incansaveis dias de treinamento e incansaveis lutas com os androídes, Gohan acaba perdendo seu braço esquerdo em uma luta contra os androídes enquanto tentava proteger o Trunks, após essa perda, Gohan percebe que Trunks é a última esperança. Todas as lutas que Gohan e Trunks faziam contra os androídes eles sempre perdiam.
+ 
+Até que um dia fatídico, Gohan acaba morrendo para os dois androídes. Antes da luta final de Gohan começar, ele nocauteia Trunks para que ele não possa participar desta luta. Gohan chega ao campo de batalha e começa sua última luta contra os androídes. Gohan luta contra eles de forma incessante, mesmo sendo pressionado muitas das vezes e lutando com todas as suas forças, Gohan mesmo assim acaba morrendo por uma onda de energia disparada pelos dois androídes.</p>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="action-lines"></div>
+      <div class="speech-bubble bubble-1">Exclusivo!</div>
+      <img src="https://www.einerd.com/wp-content/uploads/2016/07/maxresdefault.jpg" alt="Imagem do Post 4" class="post-image">
+      <div class="post-content">
+        <div class="post-meta">Dragon Ball Z • 19 de novembro, 2025</div>
+        <h2 class="post-title"><a href="#">A MORTE DE MIRAI GOHAN E SUA ÚLTIMA ESPERANÇA</a></h2>
+        <p class="post-excerpt">A chuva caía incessante naquele dia fatídico quando Mirai Gohan enfrentou seu destino. Com apenas um braço e anos de batalhas nas costas, ele sabia que esta seria sua última investida contra os androides. Cada movimento carregava o peso de suas cicatrizes, cada golpe a memória de todos que havia perdido.
+ 
+O momento decisivo surgiu quando Trunks, seu discípulo, insistiu em lutar ao seu lado. Gohan compreendeu imediatamente que aquela batalha não seria como as outras, sendo assim, ele não poderia permitir que a última esperança da humanidade caísse com ele. Sua decisão foi instantânea: criar uma distração massiva para afastar os androides das vítimas e de Trunks.
+ 
+Enquanto atraía 17 e 18 para longe de Trunks, Gohan moveu-se com uma precisão sobrenatural. Seu corpo, já marcado por batalhas anteriores, respondia com a experiência de quem já não tinha nada a perder. Cada esquiva, cada contra-ataque era um testamento à sua resiliência.
+ 
+O final foi tão rápido quanto inevitável. Cercado e sem saída, Gohan aceitou seu destino sem arrependimentos. Seus últimos pensamentos foram para Trunks e a esperança de que Trunks encontrasse um caminho onde Gohan havia falhado. A morte chegou sem cerimônia, mas também sem derrotar seu espírito.
+ 
+Este sacrifício não foi em vão. A visão do mestre caído despertou em Trunks não apenas o poder do Super Sayajin, mas a determinação para mudar o futuro. Agora Trunks determinado não iria mais abaixar sua cabeça e lutaria até o fim.</p>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="action-lines"></div>
+      <div class="speech-bubble bubble-2">Especial!</div>
+      <img src="https://criticalhits.com.br/wp-content/uploads/2022/05/trunks-do-futuro.jpg" alt="Imagem do Post 6" class="post-image">
+      <div class="post-content">
+        <div class="post-meta">Dragon Ball Z • 19 de novembro, 2025</div>
+        <h2 class="post-title"><a href="#">TRUNKS: O DISCÍPULO E SALVADOR</a></h2>
+        <p class="post-excerpt">Trunks do futuro carrega um peso tão grande quanto o de seu mestre, os sonhos dos humanos, seu mestre, seus falecidos companheiros e o de sua mãe. Presenciou a morte de seu mestre e praticamente todos os mentores que poderiam guiar ele. Ele foi criado em um mundo sem heróis, ele viu seu mestre Gohan que não foi apenas um professor, mas um irmão que ele nunca teve e o um exemplo para se inspirar e seguir.
+Sua jornada é única e começou como uma criança assustada, e se transformou em um guerreiro determinado e, finalmente, tornou-se o guerreiro que vai salvar a humanidade. A morte de Gohan foi a chave para Trunks conseguir seu despertar, obtendo assim o poder do Super Sayajin, tanto através da raiva quanto da dor transformada em propósito.
+Trunks não herdou apenas os ensinamentos e força de seu mestre, mas também sua sabedoria. Trunks sabendo que não pode vencer dos androides, busca outra alternativa, voltar para o passado e pedir ajuda dos guerreiros Z. Sendo assim, Trunks viaja para o passado mata um dos oponentes mais poderosos que Goku enfrentou e fala sobre tudo que ira acontecer, avisando da doença do coração e dos androides que vão aparecer. possa salvar Goku e avisar os outros do perigo eminente que está chegando. Tudo que Trunks faz prova que a esperança pode prevalecer mesmo quando tudo possa estar acabado.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="manga-border"></div>
+    <div class="kamehameha"></div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Namek News</h3>
+        <p>O maior site brasileiro de Dragon Ball com análises, teorias e notícias diárias.</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Namek News • Feito com Kamehameha por Samuel e Pedro Miguel
+    </div>
+  </footer>
+
+  <!-- Balão de fala do Goku -->
+  <div class="goku-speech">
+    <p>Oi, eu sou o Goku!</p>
+  </div>
+
+  <script>
+    // Adicionando efeitos interativos com JavaScript
+    document.addEventListener('DOMContentLoaded', function() {
+      // Efeito de digitação no título
+      const heroTitle = document.querySelector('.hero h1');
+      const heroText = document.querySelector('.hero p');
+      const originalTitle = heroTitle.textContent;
+      const originalText = heroText.textContent;
+      
+      heroTitle.textContent = '';
+      heroText.textContent = '';
+      
+      let i = 0;
+      const typeWriterTitle = () => {
+        if (i < originalTitle.length) {
+          heroTitle.textContent += originalTitle.charAt(i);
+          i++;
+          setTimeout(typeWriterTitle, 100);
+        } else {
+          // Inicia a digitação do texto após o título
+          setTimeout(() => {
+            let j = 0;
+            const typeWriterText = () => {
+              if (j < originalText.length) {
+                heroText.textContent += originalText.charAt(j);
+                j++;
+                setTimeout(typeWriterText, 50);
+              }
+            };
+            typeWriterText();
+          }, 500);
+        }
+      };
+      
+      // Inicia o efeito de digitação após um pequeno delay
+      setTimeout(typeWriterTitle, 500);
+      
+      // Efeito de fade-in para os cards
+      const cards = document.querySelectorAll('.post-card');
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px) scale(0.95)';
+        
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0) scale(0.95)';
+        }, 300 + (index * 100));
+      });
+      
+      // Efeito de partículas para as esferas do dragão
+      const dragonBalls = document.querySelectorAll('.dragon-ball');
+      dragonBalls.forEach(ball => {
+        ball.addEventListener('mouseenter', function() {
+          this.style.transform = 'scale(1.2)';
+          this.style.boxShadow = '0 0 30px var(--laranja)';
+        });
+        
+        ball.addEventListener('mouseleave', function() {
+          this.style.transform = 'scale(1)';
+          this.style.boxShadow = '0 0 20px var(--laranja)';
+        });
+      });
+      
+      // Efeito especial ao clicar nos cards
+      cards.forEach(card => {
+        card.addEventListener('click', function() {
+          this.style.transform = 'scale(0.93)';
+          setTimeout(() => {
+            this.style.transform = 'scale(0.95)';
+          }, 200);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
